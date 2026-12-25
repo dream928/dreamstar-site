@@ -1,0 +1,14 @@
+.sound{position:fixed;z-index:59;right:calc(var(--pad) + 108px);top:14px;display:flex;align-items:center;gap:10px;min-height:44px;max-width:46vw;padding:0 16px;border-radius:22px;background:#0b0809c7;color:var(--beam);font:600 15px/1 var(--body);transition:background .3s}
+.sound:hover{background:#0b0809f2}
+.sound:focus-visible{outline:2px solid var(--beam);outline-offset:3px}
+.sound__bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.sound__bars i{width:3px;height:4px;background:currentColor;border-radius:1px}
+.sound__title{font-weight:400;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sound__title:empty{display:none}
+.sound.is-on .sound__bars i{height:14px;transform-origin:bottom;animation:sound 1s ease-in-out infinite alternate}
+.sound.is-on .sound__bars i:nth-child(2){animation-duration:.7s}
+.sound.is-on .sound__bars i:nth-child(3){animation-duration:1.3s}
+@keyframes sound{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.calm .sound.is-on .sound__bars i{animation:none;transform:scaleY(.8)}
+@media (prefers-reduced-motion:reduce){.sound.is-on .sound__bars i{animation:none}}
+@media (width<=760px){.sound{right:calc(var(--pad) + 104px);width:44px;padding:0;justify-content:center}.sound__title{display:none}.sound__text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
