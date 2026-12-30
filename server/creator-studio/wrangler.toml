@@ -1,0 +1,9 @@
+name = "dreamstar-creator-studio"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+CLIENT_KEY = "awv86acvknfa3n92"
+REDIRECT_URI = "https://dreamstar.ai.kr/apps/tiktok/callback/"
+ALLOWED_ORIGIN = "https://dreamstar.ai.kr"
+# CLIENT_SECRET is a secret: `wrangler secret put CLIENT_SECRET`. Never write it here.
