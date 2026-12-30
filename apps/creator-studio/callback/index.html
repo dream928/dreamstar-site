@@ -18,33 +18,37 @@
     <p style="color:#73747b; font-size:14px; margin:0;" id="statusMsg">Completing OAuth 2.0 authorization with DreamStar Creator Studio.</p>
   </div>
 
+  <script src="/apps/creator-studio/api.js"></script>
   <script>
     (async function() {
       const params = new URLSearchParams(window.location.search);
       const code = params.get('code');
       const error = params.get('error');
+      const status = document.getElementById('statusMsg');
+      const expected = sessionStorage.getItem('studio_oauth_state');
+      sessionStorage.removeItem('studio_oauth_state');
 
-      if (error) {
-        document.getElementById('statusMsg').textContent = 'Authorization failed: ' + error;
+      if (expected && params.get('state') === expected) {
+        // Sign-in started from the Creator Studio page
+        try {
+          if (error || !code) throw new Error('TikTok sign-in was cancelled or failed' + (error ? ' (' + error + ').' : '.'));
+          const res = await studioApi('POST', '/token', { json: { code } });
+          sessionStorage.setItem('studio_session', res.session);
+        } catch (e) { sessionStorage.setItem('studio_auth_error', e.message); }
+        window.location.replace('/apps/creator-studio/');
         return;
       }
 
+      if (error) { status.textContent = 'Authorization failed: ' + error; return; }
       if (code) {
-        sessionStorage.setItem('tiktok_auth_code', code);
-        localStorage.setItem('tiktok_auth_code', code);
-        sessionStorage.setItem('tiktok_connected', '1');
-
-        // 로컬 토큰 교환 서버(127.0.0.1:5000)가 켜져 있으면 자동으로 code 전달하여 tokens.json 발급
+        // 이 PC의 로컬 토큰 교환 서버(127.0.0.1:5000)에서 시작한 로그인이면 code를 넘긴다
         try {
-          await fetch('http://127.0.0.1:5000/callback?code=' + encodeURIComponent(code), {
-            mode: 'no-cors'
-          });
+          await fetch('http://127.0.0.1:5000/callback?code=' + encodeURIComponent(code), { mode: 'no-cors' });
+          status.textContent = 'The authorization code was passed to the local app. You can close this page.';
+          return;
         } catch (_) {}
       }
-
-      setTimeout(() => {
-        window.location.href = '../';
-      }, 900);
+      status.textContent = 'This sign-in could not be verified. Please start again from DreamStar Creator Studio.';
     })();
   </script>
 </body>
