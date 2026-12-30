@@ -72,14 +72,16 @@ const routes = {
     const b = await req.json();
     const size = b.video_size;
     if (!Number.isInteger(size) || size <= 0 || size > MAX_SIZE) throw new ApiError(400, 'invalid_param', 'Unsupported video size.');
-    if (!PRIVACY.includes(b.privacy_level)) throw new ApiError(400, 'invalid_param', 'Choose who can view this video.');
-    if (b.brand_content && b.privacy_level === 'SELF_ONLY') throw new ApiError(400, 'invalid_param', 'Branded content cannot be private.');
+    const draft = b.mode === 'draft';      // video.upload: goes to the creator's TikTok inbox to finish there
+    if (!draft && !PRIVACY.includes(b.privacy_level)) throw new ApiError(400, 'invalid_param', 'Choose who can view this video.');
+    if (!draft && b.brand_content && b.privacy_level === 'SELF_ONLY') throw new ApiError(400, 'invalid_param', 'Branded content cannot be private.');
     const chunk = size < CHUNK * 2 ? size : CHUNK;
-    const data = await call(env, s, '/v2/post/publish/video/init/', {
+    const source_info = { source: 'FILE_UPLOAD', video_size: size, chunk_size: chunk, total_chunk_count: Math.floor(size / chunk) };
+    const data = draft ? await call(env, s, '/v2/post/publish/inbox/video/init/', { source_info }) : await call(env, s, '/v2/post/publish/video/init/', {
       post_info: { title: String(b.title || '').slice(0, 2200), privacy_level: b.privacy_level,
         disable_comment: !b.allow_comment, disable_duet: !b.allow_duet, disable_stitch: !b.allow_stitch,
         brand_content_toggle: !!b.brand_content, brand_organic_toggle: !!b.brand_organic },
-      source_info: { source: 'FILE_UPLOAD', video_size: size, chunk_size: chunk, total_chunk_count: Math.floor(size / chunk) },
+      source_info,
     });
     const host = new URL(data.upload_url).hostname;
     if (!host.endsWith('.tiktokapis.com') && !env.TT_API) throw new ApiError(502, 'unexpected_upload_url', 'Unexpected upload address.');

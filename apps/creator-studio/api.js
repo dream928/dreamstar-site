@@ -1,5 +1,5 @@
 // Address of the relay in /server/creator-studio (no trailing slash). Empty = posting is not available yet.
-const API_BASE = '';
+const API_BASE = 'https://dreamstar-creator-studio.snsforge.workers.dev';
 
 async function studioApi(method, path, { json, body, headers } = {}) {
   if (!API_BASE) throw new Error('Posting is not available yet. Please check back soon.');

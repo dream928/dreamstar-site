@@ -379,6 +379,8 @@
 
           <!-- Publish Button -->
           <button type="submit" class="btn btn-primary" id="postBtn">Post to TikTok</button>
+          <button type="button" class="btn btn-outline" id="draftBtn" style="width:100%; margin-top:10px;" onclick="handlePublish(event, true)">Send to TikTok as draft</button>
+          <div class="commercial-desc" style="margin:6px 0 0;">Drafts arrive in your TikTok inbox, where you add the caption and settings and finish posting.</div>
 
           <!-- Requirement 7: Processing Notification -->
           <div class="status-banner" id="statusBanner"></div>
@@ -522,10 +524,11 @@
     $('durationError').style.display = tooLong ? 'block' : 'none';
 
     $('postBtn').disabled = busy || !creator || !privacy.value || noChoice || tooLong;
+    $('draftBtn').disabled = busy || !creator || tooLong || !$('videoFile').files[0];
     $('postBtn').title = noChoice ? 'You need to indicate if your content promotes yourself, a third party, or both.' : !creator ? 'Connect your TikTok account first.' : '';
   }
 
-  async function handlePublish(event) {
+  async function handlePublish(event, draft = false) {
     event.preventDefault();
     const file = $('videoFile').files[0];
     if (!file || !creator || busy) return;
@@ -536,7 +539,7 @@
     try {
       showBanner('Preparing your post...');
       const post = await studioApi('POST', '/init', { json: {
-        title: $('postTitle').value, privacy_level: $('privacyLevel').value, video_size: file.size,
+        title: $('postTitle').value, privacy_level: $('privacyLevel').value, video_size: file.size, mode: draft ? 'draft' : 'post',
         allow_comment: $('allowComment').checked, allow_duet: $('allowDuet').checked, allow_stitch: $('allowStitch').checked,
         brand_organic: $('yourBrandCheck').checked, brand_content: $('brandedContentCheck').checked } });
 
@@ -549,12 +552,13 @@
       }
       sent = true;
       $('postBtn').textContent = 'Processing on TikTok...';
-      showBanner('Upload finished. TikTok is processing your video. It may take a few minutes to appear on your profile.');
+      showBanner('Upload finished. TikTok is processing your video. It may take a few minutes to appear ' + (draft ? 'in your TikTok inbox.' : 'on your profile.'));
 
       for (let i = 0; i < 60; i++) {
         await new Promise((r) => setTimeout(r, 5000));
         const s = await studioApi('POST', '/status', { json: { publish_id: post.publish_id } });
         if (s.status === 'PUBLISH_COMPLETE') { showBanner('Your video has been posted to TikTok.', 'ok'); break; }
+        if (s.status === 'SEND_TO_USER_INBOX') { showBanner('Your draft was sent. Open the notification in your TikTok inbox to finish posting.', 'ok'); break; }
         if (s.status === 'FAILED') throw Object.assign(new Error('TikTok could not publish this video: ' + (s.fail_reason || 'unknown reason')), { final: true });
       }
     } catch (e) {
