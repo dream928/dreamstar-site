@@ -49,6 +49,7 @@
   };
   const pick = () => {
     if (middle($('#overlap'))) return has('overlap');
+    if (middle($('#last'))) return has('last');
     if (middle($('#sword'))) return has('sword') || has('theme');
     if (middle($('.story'))) { const ep = episode(); return (ep && has('ep' + ep.dataset.ep)) || has('theme'); }
     if (middle($('#making'))) return now || has('theme');      // 제작 과정은 듣던 곡을 이어서

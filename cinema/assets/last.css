@@ -1,0 +1,58 @@
+/* 마지막 통역 — 만찬장의 금빛과 남청색, 빈 괄호 [ ] */
+@font-face{font-family:Song Myung;src:url(../fonts/songmyung-2.woff2)format("woff2");font-weight:400;font-display:swap;unicode-range:U+B140,U+C2AC,U+C2DD,U+C678,U+CC2C,U+D074,U+D5A5,U+C12F,U+C545,U+B4E3,U+AD81,U+D65C,U+B7F0}
+@font-face{font-family:Pretendard;src:url(../fonts/pretendard-2.woff2)format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+B140,U+C2AC,U+C2DD,U+C678,U+CC2C,U+D074,U+D5A5,U+C12F,U+C545,U+B4E3,U+AD81,U+D65C,U+B7F0}
+.last{--gold:#dcb976;--navy:#0a1226;--focus:var(--gold);background:var(--navy);color:#f6eddc;position:relative}
+.last__open{height:420svh;position:relative}
+.last__pin{height:100svh;position:sticky;top:0;overflow:clip}
+.last__film{object-fit:cover;width:100%;height:100%;position:absolute;inset:0;max-width:none}
+.last__pin:after{content:"";background:linear-gradient(#0a122600 55%,#0a1226e6);position:absolute;inset:0}
+.last__dim{background:#0a1226;opacity:0;transition:opacity .9s;position:absolute;inset:0}
+.is-text .last__dim{opacity:.72}
+.last__title,.last__text,.last__end{z-index:2;position:absolute;transition:opacity .7s;text-align:center}
+.last__title{inset:auto var(--pad) calc(56px + 5svh)}
+.last__title h2{font-size:clamp(46px,9.4vw,168px);line-height:1.1;letter-spacing:-.035em;white-space:nowrap;text-shadow:0 2px 40px #0a1226b3}
+.last__title h2 i{color:var(--gold);font-family:var(--body);font-weight:400;font-size:.86em;display:inline-block;margin:0 .14em}
+.last__title p{font-size:clamp(17px,1.5vw,22px);font-weight:600;margin-top:10px;text-shadow:0 0 18px #0a1226}
+.is-text .last__title,.last__text,.last__end{opacity:0}
+.is-text .last__text{opacity:1}
+.last__text{inset:0;margin:auto;width:min(21em,100% - 2*var(--pad));height:max-content;font:400 clamp(25px,3.1vw,50px)/1.62 var(--display);letter-spacing:-.015em}
+.last__text s{text-decoration:none;display:inline-block;position:relative}
+.last__text s>span{transition:opacity .5s}
+.last__text s:before,.last__text s:after{color:var(--gold);opacity:0;transition:opacity .5s;position:absolute;top:0;font-family:var(--body)}
+.last__text s:before{content:"[";left:0}
+.last__text s:after{content:"]";right:0}
+.last__text s.is-gone>span{opacity:0}
+.last__text s.is-gone:before,.last__text s.is-gone:after{opacity:.85}
+.is-end .last__text{opacity:0}
+.is-end .last__end{opacity:1}
+.last__end{inset:0 var(--pad);margin:auto;height:max-content;font:400 clamp(32px,5vw,84px)/1.3 var(--display);letter-spacing:-.03em}
+.last__people{grid-template-columns:repeat(5,1fr);gap:2px;display:grid}
+.last__one{aspect-ratio:5/9;max-height:100svh;width:100%;position:relative;overflow:clip}
+.last__one video{object-fit:cover;object-position:50% 20%;width:100%;height:100%;max-width:none;position:absolute;inset:0}
+.last__one:after{content:"";background:linear-gradient(#0a122600 56%,#0a1226eb 90%);position:absolute;inset:0}
+.last__one div{z-index:1;padding:0 clamp(14px,1.5vw,26px) clamp(20px,4svh,36px);position:absolute;inset:auto 0 0;display:grid;grid-template-rows:auto auto 3.8em}
+.last__one small{color:var(--gold);font-size:.92em}
+.last__one h3{font-size:clamp(28px,2.9vw,50px);line-height:1.25;letter-spacing:-.02em}
+.last__one p{line-height:1.55;padding-top:.5em}
+.last__watch{padding:14svh var(--pad) 16svh;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:end;display:grid}
+.last__watch img{width:100%;height:auto;transition:opacity .3s}
+.last__watch h3{font-size:clamp(30px,3.4vw,58px);line-height:1.3;letter-spacing:-.03em}
+.last__watch p{margin:.8em 0 1.5em}
+.last__watch .last__go{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:.3em;padding:10px 0;display:inline-block}
+.last__watch a:hover img{opacity:.86}
+.no-js .last__open{height:auto}.no-js .last__pin{position:relative}.no-js .last__pin .last__text{opacity:1;position:relative;padding:12svh 0 70svh}
+.menu__nav>:nth-child(6){--i:5}
+.menu__nav span{font-size:clamp(34px,min(6.6vw,10.2svh),112px)}
+@media (max-width:760px),(aspect-ratio<=43/50){
+ .last__title h2{font-size:clamp(40px,13.4vw,104px)}
+ .last__title h2 i{margin:0 .04em}
+ .last__people{grid-template-columns:1fr 1fr}
+ .last__one{aspect-ratio:3/5}
+ .last__one:first-child{grid-column:1/3;aspect-ratio:4/5}
+ .last__one:first-child video{object-position:50% 12%}
+ .last__one div{padding:0 14px 16px;grid-template-rows:auto auto 3.8em}
+ .last__one:first-child div{grid-template-rows:auto auto auto}
+ .last__one p{font-size:15px}
+ .last__watch{grid-template-columns:1fr;padding:11svh var(--pad) 13svh}
+ .menu__nav span{font-size:clamp(34px,min(11.4vw,6.6svh),76px)}
+}
