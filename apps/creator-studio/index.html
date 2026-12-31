@@ -430,7 +430,7 @@
       sessionStorage.setItem('studio_oauth_state', state);
       window.location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
         client_key: cfg.client_key, scope: 'user.info.basic,video.publish,video.upload',
-        response_type: 'code', redirect_uri: cfg.redirect_uri, state });
+        response_type: 'code', redirect_uri: cfg.redirect_uri, state, disable_auto_auth: '1' });
     } catch (e) { showBanner(e.message, 'error'); }
   }
 
