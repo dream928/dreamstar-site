@@ -42,16 +42,19 @@
   };
   const has = k => (tracks[k] ? k : null);
   const middle = el => { const r = el?.getBoundingClientRect(); return !!r && r.top <= innerHeight / 2 && r.bottom > innerHeight / 2; };
-  const episode = () => {
-    if (hover) return hover;
+  const OPEN = '.ep--open,.leps__one.is-open';                // 조선검객사 · 마지막 통역의 열린 회차
+  const song = el => (el ? has((el.closest('#last') ? 'last_ep' : 'ep') + el.dataset.ep) : null);
+  const episode = inLast => {
+    const here = el => !!el && !!el.closest('#last') === inLast;
+    if (hover) return here(hover) ? hover : null;
     if (innerWidth / innerHeight > 0.86) return null;          // 넓은 화면은 가리킨 회차, 세로 화면은 가운데에 온 회차
-    return [...document.querySelectorAll('.ep--open')].find(middle) || null;
+    return [...document.querySelectorAll(OPEN)].filter(here).find(middle) || null;
   };
   const pick = () => {
     if (middle($('#overlap'))) return has('overlap');
-    if (middle($('#last'))) return has('last');
+    if (middle($('#last'))) return song(episode(true)) || has('last');
     if (middle($('#sword'))) return has('sword') || has('theme');
-    if (middle($('.story'))) { const ep = episode(); return (ep && has('ep' + ep.dataset.ep)) || has('theme'); }
+    if (middle($('.story'))) return song(episode(false)) || has('theme');
     if (middle($('#making'))) return now || has('theme');      // 제작 과정은 듣던 곡을 이어서
     return has('theme') || has('overlap');
   };
@@ -60,7 +63,7 @@
     on = v; btn.classList.toggle('is-on', v); btn.setAttribute('aria-pressed', String(v)); label.textContent = v ? '소리 끄기' : '소리 켜기'; update();
   };
   btn.addEventListener('click', () => set(!on));
-  for (const el of document.querySelectorAll('.ep--open')) {
+  for (const el of document.querySelectorAll(OPEN)) {
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = el; update(); } });
     el.addEventListener('pointerleave', () => { if (hover === el) { hover = null; update(); } });
     el.addEventListener('focusin', () => { hover = el; update(); });

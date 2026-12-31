@@ -24,5 +24,5 @@ if (!calm) {
     if (e.intersectionRatio >= .5) { if (!film.ended) film.play().catch(() => {}); } else if (!e.isIntersecting) { film.pause(); if (film.currentTime) film.currentTime = 0; }
   }, { threshold: [0, .5] }).observe($('.last__pin'));
   const seen = new IntersectionObserver(list => { for (const e of list) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { threshold: .2 });
-  for (const v of root.querySelectorAll('.last__one video')) seen.observe(v);
+  for (const v of root.querySelectorAll('.last__one video,.leps video')) seen.observe(v);
 }
